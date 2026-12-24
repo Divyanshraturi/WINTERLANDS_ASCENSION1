@@ -1,7 +1,7 @@
 <div align="center">
   <img
     src="https://media.giphy.com/media/WkrEIvAK3ZXJpPiawp/giphy.gif"
-    width="1000"
+    width="1500"
     height="300"
     alt="Animated snowfall effect"
   />
