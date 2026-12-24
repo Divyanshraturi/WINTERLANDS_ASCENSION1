@@ -58,7 +58,7 @@ canvas#stage {
   outline-offset: 3px;
 }
 
-/* screens */
+
 #ui {
   position: fixed;
   inset: 0;
@@ -451,7 +451,7 @@ kbd {
   font-weight: 700;
 }
 
-/* results */
+
 .results {
   max-width: 460px;
   gap: 10px;
@@ -542,7 +542,7 @@ kbd {
   min-height: 1.3em;
 }
 
-/* hud */
+
 .hud {
   position: fixed;
   left: 0;
@@ -769,7 +769,7 @@ kbd {
   }
 }
 
-/* JingleRush Ascension 2.0 */
+
 .login-panel {
   max-width: 590px;
   background: linear-gradient(145deg, rgba(23, 43, 105, 0.94), rgba(5, 12, 42, 0.96));
