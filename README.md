@@ -129,12 +129,13 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ## 🎄 CHRISTMAS COUNTDOWN
 
+
 <div align="center">
-
-<img src="https://media.giphy.com/media/1kkxWqT5nvLXupUTwK/giphy.gif" width="200"/>
-
-**MAKE THIS CHRISTMAS UNFORGETTABLE!**
-
+  <img
+    src="https://media.giphy.com/media/adTkWs5OqAZaGW48h0/giphy.gif"
+    width="300"
+    alt="Ho Ho Ho Merry Christmas Santa"
+  />
 </div>
 
 ---
