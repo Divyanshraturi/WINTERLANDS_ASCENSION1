@@ -56,14 +56,14 @@
             <input
               id="player-name"
               maxlength="16"
-              autocomplete="nickname"
+              autocomplete="off"
               placeholder="Enter your username"
             />
           </label>
           <div class="avatar-label">Choose your companion</div>
           <div id="avatar-picker" class="avatar-picker"></div>
+          <button id="btn-santa" type="button" class="btn">🎅 Hear Santa</button>
           <button id="btn-enter-winterland" class="btn primary big">ENTER WINTERLAND ✨</button>
-          <p id="returning-note" class="fine"></p>
         </div>
       </section>
 
@@ -73,7 +73,6 @@
             <div>
               <div class="brand">❄ JINGLERUSH · CHRISTMAS ASCENSION 2.0</div>
               <h1 id="hub-title">Winterland <em>Awaits</em></h1>
-              <p id="welcome-player" class="tagline">Welcome, adventurer!</p>
             </div>
             <div class="player-chip">
               <span id="hub-avatar">🎅</span><b id="hub-name">Player</b
@@ -211,6 +210,7 @@
             <button id="btn-board" class="btn">Hall of Cheer</button>
             <button id="btn-how" class="btn">How to play</button>
             <button id="btn-settings" class="btn">Settings</button>
+            <button id="btn-home-hub" class="btn">🏠 Home</button>
           </div>
           <p class="fine">
             Merry Mug Cocoa is a fictional brand made for this demo. Music is generated live in your
@@ -319,7 +319,7 @@
               id="name-input"
               type="text"
               maxlength="12"
-              autocomplete="nickname"
+              autocomplete="off"
               placeholder="Your name"
             />
           </label>
