@@ -53,13 +53,15 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ## 🌌 ENTER THE WINTER WORLD
 
+
 <div align="center">
   <img
-    src="./assets/santa-christmas.gif"
-    width="350"
-    alt="Merry Christmas Santa Claus"
+    src="https://media2.giphy.com/media/ikTPDLtgOBpfYupzhS/giphy.gif"
+    width="100%"
+    alt="Merry Christmas animated lights"
   />
 </div>
+
 
 ### YOUR ADVENTURE STARTS HERE
 
