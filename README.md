@@ -155,7 +155,7 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 Clone the repository:
 
 ```bash
-git clone https://github.com/Divyanshraturi/WINTERLANDS_ASCENSION.git
+https://github.com/Divyanshraturi/WINTERLANDS_ASCENSION1.git
 ```
 
 Enter the project directory:
