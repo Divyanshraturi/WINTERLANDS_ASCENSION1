@@ -24,7 +24,7 @@
 
 <br/>
 
-[ PLAY GAME](https://winterlandsascension.vercel.app) *
+[ PLAY GAME](https://winterlandsascension1-topaz.vercel.app) *
 [ SOURCE CODE](https://github.com/Divyanshraturi/WINTERLANDS_ASCENSION) *
 [ PPT](https://canva.link/9degmzidrg9o4yy)
 
