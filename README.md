@@ -57,7 +57,7 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 <div align="center">
   <img
     src="https://media2.giphy.com/media/ikTPDLtgOBpfYupzhS/giphy.gif"
-    width="100%"
+    width="450"
     alt="Merry Christmas animated lights"
   />
 </div>
