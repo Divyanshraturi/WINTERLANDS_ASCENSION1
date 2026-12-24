@@ -62,14 +62,9 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ## 🌌 ENTER THE WINTER WORLD
 
-
-<div align="center">
-  <img
-    src="https://media2.giphy.com/media/ikTPDLtgOBpfYupzhS/giphy.gif"
-    width="450"
-    alt="Merry Christmas animated lights"
-  />
-</div>
+<p align="center">
+  <img src="https://media.giphy.com/media/RlkuxM8kAOqabB4n2W/giphy.gif" width="250">
+</p>
 
 
 ### YOUR ADVENTURE STARTS HERE
