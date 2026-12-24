@@ -54,12 +54,11 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 ## 🌌 ENTER THE WINTER WORLD
 
 <div align="center">
-
-<div align="center">
-  <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGViOHhseDg4eGRub2tseG0yMWVkY3ZkOG04bDU4YW4zZ3prcGUzMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ce8i6RZWagXTYFY3jx/giphy.gif"
+<p align="center">
+  <img src="https://i.giphy.com/ce8i6RZWagXTYFY3jx.gif"
        width="350"
-       alt="Merry Christmas Santa Claus GIF"/>
-</div>
+       alt="Santa Claus Merry Christmas">
+</p>
 
 ### YOUR ADVENTURE STARTS HERE
 
