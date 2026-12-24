@@ -58,7 +58,6 @@ canvas#stage {
   outline-offset: 3px;
 }
 
-
 #ui {
   position: fixed;
   inset: 0;
@@ -451,7 +450,6 @@ kbd {
   font-weight: 700;
 }
 
-
 .results {
   max-width: 460px;
   gap: 10px;
@@ -541,7 +539,6 @@ kbd {
   color: var(--gold);
   min-height: 1.3em;
 }
-
 
 .hud {
   position: fixed;
@@ -768,7 +765,6 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
-
 
 .login-panel {
   max-width: 590px;
@@ -1237,7 +1233,6 @@ kbd {
     filter: drop-shadow(0 0 35px rgba(247, 201, 72, 0.55));
   }
 }
-
 
 #btn-continue {
   display: inline-flex;
