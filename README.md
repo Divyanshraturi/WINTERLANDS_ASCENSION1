@@ -4,10 +4,6 @@
   THEME: ULTIMATE CHRISTMAS WONDERLAND
 -->
 
-<div align="center">
-
-<img src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif" width="100%" alt="Christmas animation"/>
-
 # ❄️ WINTERLANDS_ASCENSION 🎄
 
 ### ✨ ENTER THE ULTIMATE CHRISTMAS WONDERLAND ✨
