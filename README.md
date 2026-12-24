@@ -196,7 +196,7 @@ If you enjoyed our Christmas adventure:
 
 **CODE THE MAGIC. PLAY THE ADVENTURE. OWN THE WINTER.**
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071A52,50:123C69,100:FF3333&height=130&section=footer"/>
-
-</div>
+<p align="center">
+  <img src="https://media.giphy.com/media/zTrbkfDcczEt5xMDwg/giphy.gif" width="400">
+</p>
 
