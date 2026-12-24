@@ -1,8 +1,8 @@
-
 <div align="center">
   <img
     src="https://media.giphy.com/media/WkrEIvAK3ZXJpPiawp/giphy.gif"
-    width="350"
+    width="600"
+    height="300"
     alt="Animated snowfall effect"
   />
 </div>
