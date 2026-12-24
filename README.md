@@ -2,7 +2,7 @@
 <div align="center">
   <img
     src="https://media.giphy.com/media/XnZ6N9azVE3JjdJfMB/giphy.gif"
-    width="600"
+    width="1000"
     height="300"
     alt="Happy New Year 2027 animation"
   />
