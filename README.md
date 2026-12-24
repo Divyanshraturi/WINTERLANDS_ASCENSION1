@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # JingleRush — Christmas Ascension 2.0
 
 A browser-based Christmas arcade adventure with five winter trials and the original Merry Mug Beats rhythm game.
@@ -28,3 +29,6 @@ JavaScript syntax check, HTML parsing, duplicate-ID scan, required selector scan
 
 - Removed the animated Santa-and-sleigh from the hub background.
 - Resized the red Continue Adventure button with a fixed desktop max-width and full-width mobile layout.
+=======
+# WINTERLANDS_ASCENSION1
+>>>>>>> 72151d84ea0859dc04e805eb7068322453e02de8
