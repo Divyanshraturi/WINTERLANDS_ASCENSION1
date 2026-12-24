@@ -1,11 +1,13 @@
+
 <div align="center">
   <img
-    src="https://media.giphy.com/media/WkrEIvAK3ZXJpPiawp/giphy.gif"
-    width="1500"
+    src="https://media.giphy.com/media/XnZ6N9azVE3JjdJfMB/giphy.gif"
+    width="600"
     height="300"
-    alt="Animated snowfall effect"
+    alt="Happy New Year 2027 animation"
   />
 </div>
+
 
 <!--
   PROJECT: WINTERLANDS_ASCENSION
