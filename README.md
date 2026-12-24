@@ -55,7 +55,11 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 <div align="center">
 
-<img src="https://media.giphy.com/media/5kq0GCjHA8Rwc/giphy.gif" width="80%"/>
+<div align="center">
+  <img src="https://media.giphy.com/media/YoWpe73AHXxFYQtqo4/giphy.gif"
+       width="300"
+       alt="Animated Santa Claus"/>
+</div>
 
 ### YOUR ADVENTURE STARTS HERE
 
