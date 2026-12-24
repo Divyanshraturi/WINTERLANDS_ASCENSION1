@@ -661,12 +661,12 @@
       fmt(G.score) +
       ' on ' +
       G.song.title +
-      ' in Merry Mug Beats and ranked ' +
+      ' in JingleRush Beats and ranked ' +
       G.result.rank.title +
       '! Can you beat it?';
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Merry Mug Beats', text: txt });
+        await navigator.share({ title: 'JingleRush Beats', text: txt });
         return;
       }
       await navigator.clipboard.writeText(txt);
@@ -2066,12 +2066,8 @@
     startWinterMusic();
   }
   function enterWinterland() {
-    const name = $('#player-name').value.trim().slice(0, 16);
-    if (!name) {
-      $('#player-name').focus();
-      toast('Enter a username to continue');
-      return;
-    }
+    const typed = $('#player-name').value.trim().slice(0, 16);
+    const name = typed || player.name || 'Player';
     player.name = name;
     savePlayer();
     renderHub();
