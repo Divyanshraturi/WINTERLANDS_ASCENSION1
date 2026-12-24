@@ -75,7 +75,7 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ### YOUR ADVENTURE STARTS HERE
 
-<a href="https://winterlandsascension.vercel.app">
+<a href="https://winterlandsascension1.vercel.app">
 <img src="https://img.shields.io/badge/START_YOUR_ADVENTURE-FF3333?style=for-the-badge&logo=googleplay&logoColor=white"/>
 </a>
 
