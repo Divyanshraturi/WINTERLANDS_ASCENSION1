@@ -14,7 +14,7 @@
   THEME: ULTIMATE CHRISTMAS WONDERLAND
 -->
 
-# ❄️ WINTERLANDS_ASCENSION 🎄
+#  WINTERLANDS_ASCENSION 
 
 ### ✨ ENTER THE ULTIMATE CHRISTMAS WONDERLAND ✨
 
@@ -25,7 +25,6 @@
 <br/>
 
 [ PLAY GAME](https://winterlandsascension1.vercel.app) *
-[ SOURCE CODE](https://github.com/Divyanshraturi/WINTERLANDS_ASCENSION) *
 [ PPT](https://canva.link/9degmzidrg9o4yy)
 
 <br/>
@@ -63,19 +62,14 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ## 🌌 ENTER THE WINTER WORLD
 
-
-<div align="center">
-  <img
-    src="https://media2.giphy.com/media/ikTPDLtgOBpfYupzhS/giphy.gif"
-    width="450"
-    alt="Merry Christmas animated lights"
-  />
-</div>
+<p align="center">
+  <img src="https://media.giphy.com/media/RlkuxM8kAOqabB4n2W/giphy.gif" width="250">
+</p>
 
 
 ### YOUR ADVENTURE STARTS HERE
 
-<a href="https://winterlandsascension.vercel.app">
+<a href="https://winterlandsascension1.vercel.app">
 <img src="https://img.shields.io/badge/START_YOUR_ADVENTURE-FF3333?style=for-the-badge&logo=googleplay&logoColor=white"/>
 </a>
 
@@ -128,12 +122,10 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 |---|---|
 | **Divyansh Raturi** | Team Leader, Overall Development & Integration |
 | **Manvinder** | HTML & Structure |
-| **Member 3** | CSS & Visual Design |
-| **Member 4** | JavaScript & Game Functionality |
-| **Member 5** | Testing & Debugging |
-| **Member 6** | Overall Presentation |
-
-*Update the member names and GitHub links according to your actual team.*
+| **Simranjit Singh Bhatti** | CSS & Visual Design |
+| **Raj Das** | JavaScript & Game Functionality |
+| **Raj Chauhan** | Testing & Debugging |
+| **Trinayan Kumar Pukhan** | Overall Presentation |
 
 ---
 
@@ -194,9 +186,9 @@ If you enjoyed our Christmas adventure:
 
 ### MADE WITH ❤️ BY WINTERLANDS_ASCENSION
 
-**CODE THE MAGIC. PLAY THE ADVENTURE. OWN THE WINTER.**
+**Thank You Friends**
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:071A52,50:123C69,100:FF3333&height=130&section=footer"/>
-
-</div>
+<p align="center">
+  <img src="https://media.giphy.com/media/zTrbkfDcczEt5xMDwg/giphy.gif" width="400">
+</p>
 
