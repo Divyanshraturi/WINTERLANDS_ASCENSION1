@@ -24,7 +24,7 @@
 
 <br/>
 
-[ PLAY GAME](https://winterlandsascension1-sg7m.vercel.app) *
+[ PLAY GAME](https://winterlandsascension1-1evz.vercel.app) *
 [ PPT](https://canva.link/9degmzidrg9o4yy)
 
 <br/>
@@ -69,7 +69,7 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 
 ### YOUR ADVENTURE STARTS HERE
 
-<a href="https://winterlandsascension1-sg7m.vercel.app">
+<a href="https://winterlandsascension1-1evz.vercel.app">
 <img src="https://img.shields.io/badge/START_YOUR_ADVENTURE-FF3333?style=for-the-badge&logo=googleplay&logoColor=white"/>
 </a>
 
