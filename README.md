@@ -128,12 +128,10 @@ Explore a winter wonderland, enjoy festive challenges, discover surprises and ex
 |---|---|
 | **Divyansh Raturi** | Team Leader, Overall Development & Integration |
 | **Manvinder** | HTML & Structure |
-| **Member 3** | CSS & Visual Design |
-| **Member 4** | JavaScript & Game Functionality |
-| **Member 5** | Testing & Debugging |
-| **Member 6** | Overall Presentation |
-
-*Update the member names and GitHub links according to your actual team.*
+| **Simranjit Singh Bhatti** | CSS & Visual Design |
+| **Raj Das** | JavaScript & Game Functionality |
+| **Raj Chauhan** | Testing & Debugging |
+| **Trinayan Kumar Pukhan** | Overall Presentation |
 
 ---
 
