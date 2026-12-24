@@ -27,7 +27,6 @@ body {
   background: var(--night);
   color: #fff;
   font-family: var(--body);
-  touch-action: none;
   overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
@@ -71,7 +70,9 @@ canvas#stage {
   align-items: center;
   justify-content: center;
   padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   pointer-events: auto;
   touch-action: pan-y;
 }
@@ -810,8 +811,7 @@ kbd {
 }
 .hub-wrap {
   width: min(1120px, 100%);
-  max-height: 100%;
-  overflow: auto;
+  height: max-content;
   padding: 18px 12px 26px;
   margin: auto;
   display: flex;
@@ -1212,7 +1212,6 @@ kbd {
 }
 
 #screen-hub {
-  position: relative;
   isolation: isolate;
 }
 #screen-hub:after {
@@ -1264,4 +1263,62 @@ kbd {
     font-size: clamp(14px, 4vw, 17px);
     letter-spacing: 0.045em;
   }
+}
+.stamp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed var(--gold);
+  border-radius: 18px;
+  text-align: center;
+}
+.stamp-card p {
+  margin: 0;
+}
+.stamp-slots {
+  display: flex;
+  gap: 10px;
+}
+.stamp-slots span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  font-size: 24px;
+  opacity: 0.4;
+}
+.stamp-slots span.on {
+  border: 2px solid var(--gold);
+  background: rgba(247, 201, 72, 0.2);
+  opacity: 1;
+}
+
+.sort-choices button.blue {
+  background: #1f6fd1;
+  border: 3px solid #9fd4ff;
+}
+.sort-choices button.gold {
+  background: #b07a00;
+  border: 3px solid #ffe08a;
+}
+
+.gift-host {
+  position: relative;
+}
+#secret-gift {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  opacity: 0.55;
+  cursor: pointer;
 }

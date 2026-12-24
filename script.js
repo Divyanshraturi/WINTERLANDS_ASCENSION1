@@ -1467,17 +1467,12 @@
       show('settings');
     });
     $('#btn-reset').addEventListener('click', () => {
-      if (!window.confirm('Erase all scores and settings saved in this browser?')) return;
+      if (!window.confirm('Erase all scores, stamps and settings saved in this browser?')) return;
       try {
         localStorage.removeItem(STORE_KEY);
+        localStorage.removeItem(PLAYER_KEY);
       } catch (e) {}
-      data = loadData();
-      selectedSong = SONGS[1];
-      lastEntryId = null;
-      syncSettings();
-      applyVolume();
-      renderSongs();
-      toast('Saved data cleared');
+      window.location.reload();
     });
   }
 
@@ -1539,10 +1534,14 @@
       if (mode === 'calibrate' && !e.target.closest('button')) calTap();
     });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) pauseGame();
+      if (document.hidden) {
+        pauseGame();
+        autoPauseTrial();
+      }
     });
     window.addEventListener('blur', () => {
       pauseGame();
+      autoPauseTrial();
     });
     window.addEventListener('resize', resize);
     window.addEventListener('orientationchange', () => setTimeout(resize, 200));
@@ -1649,7 +1648,64 @@
       box.appendChild(b);
     });
   }
+  function prizeCode() {
+    if (!Object.keys(TRIALS).every(id => player.stamps.includes(id))) return '';
+    if (!player.prizeCode) {
+      player.prizeCode = 'JR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      savePlayer();
+    }
+    return player.prizeCode;
+  }
+  function renderStampCard() {
+    const icons = { gift: '🎁', memory: '🃏', chimney: '🎅', sort: '❄️', reflex: '🦌' };
+    const box = $('#stamp-slots');
+    box.innerHTML = '';
+    Object.keys(TRIALS).forEach(id => {
+      const slot = document.createElement('span');
+      const earned = player.stamps.includes(id);
+      slot.className = earned ? 'on' : '';
+      slot.textContent = icons[id];
+      slot.setAttribute('role', 'img');
+      slot.setAttribute('aria-label', TRIALS[id].title + (earned ? ' stamp earned' : ' stamp locked'));
+      box.appendChild(slot);
+    });
+    const code = prizeCode();
+    $('#prize-status').textContent = code
+      ? '🏆 Final prize unlocked! Your code: ' + code
+      : '🔒 Collect all 5 stamps to unlock the final prize (' + player.stamps.length + '/5)';
+    $('#btn-prize').hidden = !code;
+  }
+  const GIFT_SPOTS = [
+    '.hub-top',
+    '.stamp-card',
+    '.hub-section-title',
+    '.hub-bottom > div:first-child',
+    '.hub-bottom > div:last-child',
+  ];
+  const giftSpot = GIFT_SPOTS[Math.floor(Math.random() * GIFT_SPOTS.length)];
+  function placeHiddenGift() {
+    $('#secret-gift')?.remove();
+    if (player.hiddenGift) return;
+    const host = $('#screen-hub ' + giftSpot);
+    const gift = document.createElement('button');
+    gift.id = 'secret-gift';
+    gift.type = 'button';
+    gift.textContent = '🎁';
+    gift.setAttribute('aria-label', 'Secret present');
+    gift.addEventListener('click', () => {
+      player.hiddenGift = true;
+      player.coins += 25;
+      player.xp += 15;
+      savePlayer();
+      renderHub();
+      toast('✨ Secret present found: +25 coins and +15 XP!');
+    });
+    host.classList.add('gift-host');
+    host.appendChild(gift);
+  }
   function renderHub() {
+    placeHiddenGift();
+    renderStampCard();
     $('#hub-name').textContent = player.name;
     $('#hub-avatar').textContent = player.avatar;
     $('#hub-level').textContent = 'Level ' + playerLevel();
@@ -1741,6 +1797,10 @@
     renderHub();
     toast('🎁 Daily gift: +50 coins · +25 XP');
   }
+  const GOALS = { gift: 200, memory: 200, chimney: 200, sort: 200, reflex: 150 };
+  function autoPauseTrial() {
+    if (trialState && !trialState.paused) pauseTrial();
+  }
   function beginTrial(id) {
     if (!TRIALS[id]) return;
     stopWinterMusic();
@@ -1767,7 +1827,11 @@
       move: 0,
     };
     $('#trial-title').textContent = TRIALS[id].title;
-    $('#trial-instructions').textContent = TRIALS[id].hint;
+    $('#trial-instructions').textContent =
+      TRIALS[id].hint + ' Score ' + GOALS[id] + ' to earn the stamp.';
+    $('#btn-trial-pause').textContent = 'Pause';
+    $('#trial-clock').textContent = '02:00';
+    $('#trial-stage').textContent = 'STAGE 1 · EASY';
     $('#trial-feedback').textContent = 'Stage 1 begins — good luck!';
     hideScreens();
     show('trial');
@@ -1787,7 +1851,10 @@
         (trialState.stage + 1) +
         ' · ' +
         TRIALS[id].stages[trialState.stage].toUpperCase();
-      if (trialState.time <= 0) finishTrial();
+      if (trialState.time <= 0) {
+        finishTrial();
+        return;
+      }
       if (id === 'reflex' && trialState.waiting && Date.now() - trialState.started > 2200) {
         trialState.waiting = false;
         trialState.signal = false;
@@ -1838,7 +1905,8 @@
       trialState.deck.forEach((c, i) => {
         const b = document.createElement('button');
         b.className = 'memory-card';
-        b.textContent = trialState.matched.includes(i) || trialState.first === i ? c.v : '❄';
+        b.textContent = trialState.matched.includes(i) || trialState.first === i || trialState.peek?.includes(i)
+            ? c.v : '❄';
         b.disabled = trialState.matched.includes(i);
         b.addEventListener('click', () => memoryPick(i));
         grid.appendChild(b);
@@ -1858,7 +1926,10 @@
           const target = trialState.target ?? Math.floor(Math.random() * 3);
           trialState.target = Math.floor(Math.random() * 3);
           trialHit(i === target ? 20 + stage * 8 : -5, 'chimney');
-          $('#trial-feedback').textContent = i === target ? 'Perfect delivery!' : 'Missed chimney!';
+          $('#trial-feedback').textContent =
+            (i === target ? 'Perfect delivery!' : 'Missed!') +
+            ' Next: chimney ' +
+            (trialState.target + 1);
         });
         lanes.appendChild(b);
       });
@@ -1900,6 +1971,8 @@
           trialState.waiting = false;
           $('#trial-feedback').textContent = 'Reaction: ' + ms + ' ms';
           scheduleReflex();
+          renderTrial();
+          $('#trial-feedback').textContent = 'Reaction: ' + ms + ' ms';
         } else {
           trialHit(-10, 'reflex');
           $('#trial-feedback').textContent = 'False start! Stay sharp.';
@@ -1946,12 +2019,14 @@
     } else {
       trialHit(-3, 'memory');
       trialState.locked = true;
+      trialState.peek = [first, i];
       renderTrial();
       clearTimeout(memoryFlipTimeout);
       memoryFlipTimeout = setTimeout(() => {
         memoryFlipTimeout = null;
         if (!trialState || activeTrial !== 'memory') return;
         trialState.locked = false;
+        trialState.peek = null;
         renderTrial();
       }, 650);
       return;
@@ -1995,7 +2070,8 @@
     const id = activeTrial,
       score = trialState.score;
     const old = player.scores[id] || 0;
-    const firstCompletion = !player.stamps.includes(id);
+    const passed = score >= GOALS[id];
+    const firstCompletion = passed && !player.stamps.includes(id);
     player.scores[id] = Math.max(old, score);
     const xpReward = firstCompletion ? Math.max(40, Math.floor(score / 2)) : 0;
     const coinReward = firstCompletion ? Math.max(20, Math.floor(score / 8)) : 0;
@@ -2007,22 +2083,20 @@
     if (player.stamps.length >= 1 && !player.achievements.includes('First Frost'))
       player.achievements.push('First Frost');
     savePlayer();
-    const souvenir =
-      'JR-' +
-      player.name
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, '')
-        .slice(0, 6) +
-      '-' +
-      Math.random().toString(36).slice(2, 7).toUpperCase();
-    $('#souvenir-code').textContent =
-      player.stamps.length === 5 ? 'Souvenir code: ' + souvenir : '';
+    const code = prizeCode();
+    $('#souvenir-code').textContent = code ? 'Souvenir code: ' + code : '';
     $('#btn-share-souvenir').hidden = player.stamps.length !== 5;
     $('#trial-result-title').textContent =
-      player.stamps.length === 5 ? '🎄 Winterland Ascended!' : 'Trial complete!';
+      !passed
+        ? 'Almost there!'
+        : player.stamps.length === 5
+          ? '🎄 Winterland Ascended!'
+          : 'Trial complete!';
     if (AC) chime(AC.currentTime + 0.05);
     $('#trial-result-score').textContent = score;
-    $('#trial-result-copy').textContent = firstCompletion
+    $('#trial-result-copy').textContent = !passed
+      ? 'Score ' + GOALS[id] + ' to earn this stamp. Try again!'
+      : firstCompletion
       ? '+' +
         xpReward +
         ' XP · +' +
@@ -2135,16 +2209,11 @@
     window.addEventListener('keydown', unlock, { once: true });
     $('#btn-daily').addEventListener('click', claimDaily);
     $('#btn-hidden-gift').addEventListener('click', () => {
-      if (player.hiddenGift) {
-        toast('You already found the secret present!');
-        return;
-      }
-      player.hiddenGift = true;
-      player.coins += 25;
-      player.xp += 15;
-      savePlayer();
-      renderHub();
-      toast('✨ Secret present found: +25 coins and +15 XP!');
+      toast(
+        player.hiddenGift
+          ? 'You already found the secret present!'
+          : 'Hint: scroll around and look for a tiny 🎁',
+      );
     });
     $('#hub-volume').addEventListener('input', e => {
       player.volume = Number(e.target.value) / 100;
@@ -2157,8 +2226,8 @@
         player.name +
         '\nStamps: ' +
         player.stamps.length +
-        '/5\nSouvenir: ' +
-        $('#souvenir-code').textContent;
+        '/5\nSouvenir code: ' +
+        prizeCode();
       if (navigator.clipboard?.writeText)
         navigator.clipboard
           .writeText(text)
@@ -2166,6 +2235,7 @@
           .catch(() => toast(text));
       else toast(text);
     });
+    $('#btn-prize').addEventListener('click', () => $('#btn-share-souvenir').click());
     $('#btn-continue').addEventListener('click', () => {
       const next = ['gift', 'memory', 'chimney', 'sort', 'reflex'].find(
         x => !player.stamps.includes(x),
