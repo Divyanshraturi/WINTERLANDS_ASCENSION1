@@ -194,7 +194,7 @@ If you enjoyed our Christmas adventure:
 
 ### MADE WITH ❤️ BY WINTERLANDS_ASCENSION
 
-**CODE THE MAGIC. PLAY THE ADVENTURE. OWN THE WINTER.**
+**Thank You Friends**
 
 <p align="center">
   <img src="https://media.giphy.com/media/zTrbkfDcczEt5xMDwg/giphy.gif" width="400">
