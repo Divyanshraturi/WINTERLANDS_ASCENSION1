@@ -2272,7 +2272,8 @@
   syncSettings();
   wireAscension();
   requestAnimationFrame(frame);
-})();
+})(); 
+
 (() => {
   'use strict';
 
@@ -2284,4 +2285,3 @@
     if (e.key === 'Enter') speak();
   });
 })();
-
