@@ -1854,12 +1854,11 @@
       if (trialState.time <= 0) {
         finishTrial();
         return;
-      }
-      if (id === 'reflex' && trialState.waiting && Date.now() - trialState.started > 2200) {
-        trialState.waiting = false;
-        trialState.signal = false;
-        $('#trial-feedback').textContent = 'Too slow! Watch for the next signal.';
+            }
+      if (id === 'reflex' && trialState.signal && Date.now() - trialState.started > 2200) {
         scheduleReflex();
+        renderTrial();
+        $('#trial-feedback').textContent = 'Too slow! Watch for the next signal.';
       }
     }, 1000);
     if (id === 'reflex') scheduleReflex();
