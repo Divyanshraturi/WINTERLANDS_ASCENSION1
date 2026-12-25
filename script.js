@@ -2273,3 +2273,15 @@
   wireAscension();
   requestAnimationFrame(frame);
 })();
+(() => {
+  'use strict';
+
+  const santaButton = document.getElementById('btn-santa');
+  const speak = () => santaButton.click();
+
+  document.getElementById('btn-enter-winterland').addEventListener('click', speak);
+  document.getElementById('player-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') speak();
+  });
+})();
+
