@@ -6,7 +6,7 @@
     height="300"
     alt="Happy New Year 2027 animation"
   />
-</div>
+</div> 
 
 
 <!--
